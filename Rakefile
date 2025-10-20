@@ -3,9 +3,8 @@ require 'rake'
 require 'rake/clean'
 require 'rake/testtask'
 require 'rake/packagetask'
-require 'rake/gempackagetask'
-require 'rake/rdoctask'    
-            
+require 'rubygems/package_task'
+
 GEM_NAME = "gbarcode" # what ppl will type to install your gem
 RUBYFORGE_PROJECT = "gbarcode" # The unix name for your project
 HOMEPATH = "http://#{RUBYFORGE_PROJECT}.rubyforge.org"
@@ -36,7 +35,7 @@ SPEC = Gem::Specification.new do |s|
 end
 
 desc "package the gem"
-Rake::GemPackageTask.new(SPEC) do |pkg|
+Gem::PackageTask.new(SPEC) do |pkg|
   pkg.need_zip = true
   pkg.need_tar = true
   # rm_f FileList['pkg/**/*.*']
@@ -49,20 +48,13 @@ Rake::TestTask.new(:test) do |t|
   t.verbose = true
 end
 
-desc "Create documentation"
-Rake::RDocTask.new(:docs) do |rd|
-  rd.main = "README.txt"
-  rd.rdoc_files.include("./*.txt")
-  rd.options =  RDOC_OPTS
-end
-
 desc "Makes the Makefile"
-task :extconf do 
+task :extconf do
   system 'cd ext/; ruby extconf.rb'
 end
 
 desc "Compiles extensions"
-task :compile => [:extconf] do 
+task :compile => [:extconf] do
   system 'cd ext/; make'
 end
 
@@ -72,7 +64,7 @@ Win32Spec = SPEC.dup
 Win32Spec.platform = 'x86-mswin32'
 Win32Spec.files = PKG_FILES + ['lib/hpricot_scan.so']
 Win32Spec.extensions = []
-  
+
 WIN32_PKG_DIR = "#{PKG}-mswin32"
 
 desc "Package up the Win32 distribution."

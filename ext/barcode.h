@@ -93,6 +93,7 @@ extern int                  Barcode_Delete(struct Barcode_Item *bc);
  */
 extern int Barcode_Encode(struct Barcode_Item *bc, int flags);
 extern int Barcode_Print(struct Barcode_Item *bc, FILE *f, int flags);
+extern int Barcode_svg_print(struct Barcode_Item *bc, FILE *f);
 
 /*
  * Choose the position
